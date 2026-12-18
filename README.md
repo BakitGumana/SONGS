@@ -1,8 +1,9 @@
 # Animated Song
 
 This repo is made for **animated songs** - turning a track into a living, code-based
-lyric visual. Every song lives in its own folder, and each one is a small, self-contained
-web project (HTML + CSS + JS, no dependencies, no build step).
+lyric visual. Every song lives in its own folder. Most are small, self-contained
+web projects (HTML + CSS + JS, no dependencies, no build step); the newest one,
+*Backburner*, is a Python piece (pygame + numpy).
 
 You are welcome to **review the codebase for a better understanding** of how each
 animation works - timing, camera motion, typography and effects are all written out
@@ -14,6 +15,7 @@ in plain, readable JavaScript.
 |------|--------|
 | Cinnamon Girl - Fckn.G4b | [`cinnamon girl/`](./cinnamon%20girl) |
 | Mean It - Lauv & LANY | [`Mean-It-Rose/`](./Mean-It-Rose) |
+| Backburner - NIKI | [`Backburner/`](./Backburner) |
 
 ## How it works (`cinnamon girl/`)
 
@@ -52,6 +54,37 @@ A rose-toned sibling of the Cinnamon Girl editor: the lyrics of *Mean It*
     blinking block cursor.
 - **Controls** - click or `Space` to pause/resume, `R` to restart,
   `F` for fullscreen.
+
+### `Backburner/`
+
+![Backburner - NIKI preview](./backburner.png)
+
+The first Python piece in the repo: a 36-second, silent **pygame + numpy**
+render of *Still Burning | Backburner* (NIKI) - a flower of monospace glyphs
+that blooms, burns along its rim, and blasts apart in a shockwave of embers,
+composed under a GPU bloom pass. Line the start up with **01:05** of the track
+and it ends at **01:41**. Edit the `lines` cues in `Backburner.py` to re-time
+the lyrics.
+
+- **`Backburner.py`** - the whole animation:
+  - `lines` - the lyric cues, timed relative to the 65-second cut point.
+  - `render(s, t)` - petals, stem, embers, ash, debris and captions, all
+    drawn as monospace glyphs onto one surface.
+  - `stage(s, t)` - beat-driven fog and ember light, sampled from
+    **`pulse.txt`**.
+  - `Display` - a moderngl shader that adds the bloom and composites each
+    frame; falls back to a plain pygame display without OpenGL 3.3.
+- **`export.py`** - offline 1080p60 render straight to `Still-Burning-V3.mp4`
+  (needs ffmpeg with libx264 on PATH).
+- **Controls** - starts fullscreen: `Space` pauses, `R` restarts,
+  `Esc` closes.
+
+Run it (Python 3.12+ recommended):
+
+```sh
+py -m pip install -r "Backburner/requirements.txt"
+py "Backburner/Backburner.py"
+```
 
 ## Controls (Cinnamon Girl)
 

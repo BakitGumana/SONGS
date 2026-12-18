@@ -1,0 +1,5 @@
+pygame-ce>=2.5.3
+numpy>=1.26
+# optional: GPU bloom (falls back to a plain pygame display without it)
+moderngl>=5.13
+moderngl>=5.10
