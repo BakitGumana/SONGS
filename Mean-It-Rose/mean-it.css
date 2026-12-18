@@ -1,0 +1,10 @@
+body {
+  margin: 0;
+  background: #10090e;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: none;
+}
+canvas { width: min(100vw, 177.77778dvh); height: auto; }

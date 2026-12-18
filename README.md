@@ -13,6 +13,7 @@ in plain, readable JavaScript.
 | Song | Folder |
 |------|--------|
 | Cinnamon Girl - Fckn.G4b | [`cinnamon girl/`](./cinnamon%20girl) |
+| Mean It - Lauv & LANY | [`Mean-It-Rose/`](./Mean-It-Rose) |
 
 ## How it works (`cinnamon girl/`)
 
@@ -30,7 +31,25 @@ in plain, readable JavaScript.
     highlighting, glow on completed strings, cursor block, and fade in/out.
   - Bottom section - playback loop with a 60 fps frame limiter, plus controls.
 
-## Controls
+### `Mean-It-Rose/`
+
+A rose-toned sibling of the Cinnamon Girl editor: the lyrics of *Mean It*
+(Lauv & LANY) type themselves out as code over a drifting warm gradient.
+
+- **`index.html`** - entry point with the letterboxed 16:9 canvas.
+- **`mean-it.css`** - the dark backdrop and centered, scaled canvas.
+- **`mean-it.js`** -
+  - `rows` - lyric fragments written as fake code, each with the timestamp
+    (in seconds, 44s–85s of the track) when it appears.
+  - `state(t)` / `camera(t)` - which line is active, how many characters have
+    been typed, and the zoom/pan that follows the typing position.
+  - `init(c) → frame(sec)` - the renderer: a drifting rose gradient backdrop,
+    luminous dust, syntax highlighting, glow on completed strings, and the
+    blinking block cursor.
+- **Controls** - click or `Space` to pause/resume, `R` to restart,
+  `F` for fullscreen.
+
+## Controls (Cinnamon Girl)
 
 | Input | Action |
 |-------|--------|
@@ -41,7 +60,7 @@ in plain, readable JavaScript.
 
 ## Running a song
 
-No install needed - just open the folder's `index.html` in a browser,
+No install needed - just open a song's `index.html` in a browser,
 or serve it locally:
 
 ```sh
