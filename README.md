@@ -17,6 +17,8 @@ in plain, readable JavaScript.
 
 ## How it works (`cinnamon girl/`)
 
+![Cinnamon Girl - Fckn.G4b preview](./cinnamon%20girl.png)
+
 - **`index.html`** - entry point. Holds the 16:9 stage, the aurora background layer,
   the `<canvas>` the lyrics are drawn on, and the play button.
 - **`cinnamon.css`** - layout and mood: the fullscreen dark stage, the drifting aurora
@@ -32,6 +34,8 @@ in plain, readable JavaScript.
   - Bottom section - playback loop with a 60 fps frame limiter, plus controls.
 
 ### `Mean-It-Rose/`
+
+![Mean It - Lauv & LANY preview](./Make%20It.png)
 
 A rose-toned sibling of the Cinnamon Girl editor: the lyrics of *Mean It*
 (Lauv & LANY) type themselves out as code over a drifting warm gradient.
