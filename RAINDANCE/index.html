@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Raindance • Fckn.g4b</title>
+<style>@font-face{font-family:DM;src:url(DMMono_400Regular.ttf)}*{margin:0}body{background:#03060b;display:grid;place-items:center;height:100dvh;overflow:hidden}canvas{width:100vw;height:100dvh;object-fit:contain;cursor:none}</style>
+<canvas width="1920" height="1080"></canvas>
+<script src="pulse.js"></script><script src="raindance.js"></script><script>
+const el=document.querySelector('canvas'),ctx=el.getContext('2d')
+let pos=0,last=0,paused=false
+function tick(ms){
+ if(last&&!paused)pos=Math.min(44,pos+(ms-last)/1000)
+ last=ms;paint(ctx,pos,el.width,el.height);requestAnimationFrame(tick)
+}
+function toggle(){if(pos>=44)pos=0;else paused=!paused}
+el.onclick=toggle
+onkeydown=e=>{
+ if(e.code=='Space'){e.preventDefault();toggle()}
+ if(e.code=='KeyR'){pos=0;paused=false}
+ if(e.code=='KeyL'){let w=el.width;el.width=el.height;el.height=w}
+ if(e.code=='KeyF')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+ if(e.key.startsWith('Arrow'))pos=Math.max(0,Math.min(44,pos+(e.key=='ArrowRight'?1:-1)))
+}
+document.fonts.load('24px DM').then(()=>requestAnimationFrame(tick))
+</script></html>

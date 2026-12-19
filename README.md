@@ -19,6 +19,7 @@ in plain, readable JavaScript.
 | Backburner - NIKI | [`Backburner/`](./Backburner) |
 | Kill the Standard - ADÉLA | [`ain't in LA/`](./ain%27t%20in%20LA) |
 | Eclipse / The Fallen Seraph - Shotta's | [`SHOT/`](./SHOT) |
+| Raindance - Dave & Tems | [`RAINDANCE/`](./RAINDANCE) |
 
 ## How it works (`cinnamon girl/`)
 
@@ -170,6 +171,47 @@ py "SHOT/FallenAngel.py"
 # windowed preview: py "SHOT/FallenAngel.py" --window
 ```
 
+### `RAINDANCE/`
+
+![Raindance - Dave & Tems preview](./Raindance.png)
+
+A return to the browser: a 44-second editor lyric piece for *Raindance*
+(Dave & Tems), timed relative to the **02:15** cut (the on-screen clock runs
+02:15 to 02:59). The lyrics are written as TypeScript (`rain.ts`) and typed out
+through the vocal accents inside a rainy IDE - file tabs, explorer, minimap,
+suggestion popup and terminal log included - while slanted rain and
+lens-refracting drops slide down the glass. The palette shifts from ice blue
+through amber to lavender across the three movements (`takeYouBack`, `theWay`,
+`iLoveYou`).
+
+- **`index.html`** - entry point. The page shell, a 1080x1920 portrait `<canvas>`
+  and the bundled DM Mono `@font-face`, plus the playback loop and input
+  handling.
+- **`raindance.js`** - the animation engine:
+  - `score` - each lyric line with its timestamp, text and per-word vocal
+    accent times; the four-line `me.andYou` refrain is generated in a loop.
+  - `count(row, age)` - how many characters of the current line have been typed
+    at time `t`, eased between word stops.
+  - `paint(c, t, W, H)` - the renderer: the IDE frame (tabs, explorer, minimap,
+    code editor, suggestion popup, terminal), syntax colors, cursor, slanted
+    rain, lens-refracting drops, margin accents, the bottom waveform and the
+    timecode.
+  - `wide` - repaints the same scene to a landscape canvas when rotated.
+- **`pulse.js`** - the sampled `bass` curve (880 values, 20 per second) that
+  drives the beat pulse.
+- **`DMMono_400Regular.ttf`** - bundled DM Mono, with `dm-mono-OFL.txt` (SIL
+  Open Font License).
+- **Controls** - click or `Space` pauses/resumes · `R` restarts · `L` rotates
+  between portrait and landscape · `F` toggles fullscreen · `←` / `→` scrub
+  one second.
+
+Run it: no install needed - just open `RAINDANCE/index.html` in a browser, or
+serve it locally:
+
+```sh
+npx serve RAINDANCE
+```
+
 ## Controls (Cinnamon Girl)
 
 | Input | Action |
@@ -201,7 +243,8 @@ sections above.
 ## License
 
 - **Code** in this repository is released under the [MIT License](./LICENSE).
-- **Bundled fonts** in `ain't in LA/fonts/` and `SHOT/fonts/` are under the SIL
-  Open Font License 1.1 - each font ships with its own license file in its folder.
+- **Bundled fonts** in `ain't in LA/fonts/`, `SHOT/fonts/` and `RAINDANCE/` are
+  under the SIL Open Font License 1.1 - each font ships with its own license
+  file in its folder.
 - **Songs and lyrics** belong to their respective artists. No song audio is
   distributed in this repository.
