@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+
+# Rendered video exports
+*.mp4
+
+# Song audio clips are not redistributed — supply your own sync.ogg for --music
+ain't in LA/sync.ogg

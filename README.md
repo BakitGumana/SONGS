@@ -2,8 +2,9 @@
 
 This repo is made for **animated songs** - turning a track into a living, code-based
 lyric visual. Every song lives in its own folder. Most are small, self-contained
-web projects (HTML + CSS + JS, no dependencies, no build step); the newest one,
-*Backburner*, is a Python piece (pygame + numpy).
+web projects (HTML + CSS + JS, no dependencies, no build step); the newest two,
+*Backburner* and *Kill the Standard*, are Python pieces (pygame + numpy, with
+moderngl for GPU shaders).
 
 You are welcome to **review the codebase for a better understanding** of how each
 animation works - timing, camera motion, typography and effects are all written out
@@ -16,6 +17,7 @@ in plain, readable JavaScript.
 | Cinnamon Girl - Fckn.G4b | [`cinnamon girl/`](./cinnamon%20girl) |
 | Mean It - Lauv & LANY | [`Mean-It-Rose/`](./Mean-It-Rose) |
 | Backburner - NIKI | [`Backburner/`](./Backburner) |
+| Kill the Standard - ADÉLA | [`ain't in LA/`](./ain%27t%20in%20LA) |
 
 ## How it works (`cinnamon girl/`)
 
@@ -86,6 +88,43 @@ py -m pip install -r "Backburner/requirements.txt"
 py "Backburner/Backburner.py"
 ```
 
+### `ain't in LA/`
+
+![Kill the Standard - ADÉLA preview](./Ain't%20in%20La.png)
+
+The second Python piece: a 58-second **pygame + numpy + moderngl** render of
+*Kill the Standard* (ADÉLA), built around a rigid ASCII sculpture with sculpted
+depth - the face and skull sampled from `portraits.png`, with butterflies, a
+crown, stars and fragments generated in code and lit through two GLSL shaders
+(`stage.glsl`, `points.glsl`). Line the start up with **00:55** of the track and
+it ends at **01:53**.
+
+- **`KillTheStandard.py`** - the animation: the ASCII sculpture, the shader
+  stages, the lyric layouts, and the `--window` / `--music` switches.
+- **`cues.py`** - the vocal cues on the original song clock, each tagged with
+  its display layout (`decode`, `sign`, `race`, `break`, `chrome`, `curve`,
+  `hit`, `slide`, `shards`, `escape`).
+- **`signature.py`** - where and when the recurring `Fckn.g4b` watermark appears.
+- **`beat.txt`** - extracted bass, midrange and high levels that drive the beat
+  sync.
+- **`export.py`** - offline 1080p60 render to `Kill-The-Standard-60fps.mp4`
+  (3480 frames, encoded through imageio-ffmpeg).
+- **`fonts/`** - the four bundled typefaces, each under the SIL Open Font
+  License with its license text included in the folder.
+- **Controls** - `R` replays · `Space` pauses/resumes · `F` toggles fullscreen ·
+  `Esc` exits. Holds on black at the end.
+- **Music sync** - `--music` plays `sync.ogg` and uses its position as the clock.
+  The clip is not distributed in this repo; drop your own 00:55–01:53 excerpt in
+  the folder to use it.
+
+Run it (Python 3.12+ recommended):
+
+```sh
+py -m pip install -r "ain't in LA/requirements.txt"
+py "ain't in LA/KillTheStandard.py"
+# windowed preview: py "ain't in LA/KillTheStandard.py" --window
+```
+
 ## Controls (Cinnamon Girl)
 
 | Input | Action |
@@ -97,12 +136,15 @@ py "Backburner/Backburner.py"
 
 ## Running a song
 
-No install needed - just open a song's `index.html` in a browser,
+The web songs need no install - just open a song's `index.html` in a browser,
 or serve it locally:
 
 ```sh
 npx serve "cinnamon girl"
 ```
+
+The Python pieces install their own requirements first, as shown in their
+sections above.
 
 ## Contributing a new song
 
@@ -110,3 +152,11 @@ npx serve "cinnamon girl"
 2. Copy the structure from an existing song and adapt the `rows` timing data
    to the new track's lyrics.
 3. Tune the palette, camera motion and effects in the CSS/JS to match the mood.
+
+## License
+
+- **Code** in this repository is released under the [MIT License](./LICENSE).
+- **Bundled fonts** in `ain't in LA/fonts/` are under the SIL Open Font License
+  1.1 - each font ships with its own license file in that folder.
+- **Songs and lyrics** belong to their respective artists. No song audio is
+  distributed in this repository.
