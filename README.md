@@ -2,9 +2,9 @@
 
 This repo is made for **animated songs** - turning a track into a living, code-based
 lyric visual. Every song lives in its own folder. Most are small, self-contained
-web projects (HTML + CSS + JS, no dependencies, no build step); the newest two,
-*Backburner* and *Kill the Standard*, are Python pieces (pygame + numpy, with
-moderngl for GPU shaders).
+web projects (HTML + CSS + JS, no dependencies, no build step); the newest three,
+*Backburner*, *Kill the Standard* and *Eclipse*, are Python pieces (pygame + numpy,
+with moderngl for GPU shaders).
 
 You are welcome to **review the codebase for a better understanding** of how each
 animation works - timing, camera motion, typography and effects are all written out
@@ -18,6 +18,7 @@ in plain, readable JavaScript.
 | Mean It - Lauv & LANY | [`Mean-It-Rose/`](./Mean-It-Rose) |
 | Backburner - NIKI | [`Backburner/`](./Backburner) |
 | Kill the Standard - ADÉLA | [`ain't in LA/`](./ain%27t%20in%20LA) |
+| Eclipse / The Fallen Seraph - Shotta's | [`SHOT/`](./SHOT) |
 
 ## How it works (`cinnamon girl/`)
 
@@ -125,6 +126,50 @@ py "ain't in LA/KillTheStandard.py"
 # windowed preview: py "ain't in LA/KillTheStandard.py" --window
 ```
 
+### `SHOT/`
+
+![Eclipse - The Fallen Seraph preview](./SHOT.png)
+
+The biggest Python piece so far: a 72-second, 13-scene **pygame + numpy + moderngl**
+render of *Eclipse / The Fallen Seraph* (Shotta's, Season 25). A winged figure
+of three depth-layered glyph sculptures (standing, kneeling, falling) sampled
+from `assets/angel.png` moves through Awakening, Ascension, Temptation,
+Corruption, Betrayal, The Fall, Descent, Impact, Abandonment, Divine
+Intervention, Resurrection, Final Ascension and End. Runs on the original song
+clock from **00:14** to **01:26**.
+
+- **`FallenAngel.py`** - the animation: compositing, lyric layouts, controls,
+  watermark, and the `--music` / `--window` switches.
+- **`model.py`** - builds the glyph reliefs, hoods, wings and robes from
+  `assets/angel.png`.
+- **`cues.py`** - vocal cue lines on the song clock, grouped by composition
+  (`royal`, `spiral`, `strike`, `glass`, `call`, `gold`, `echo`, `numbers`,
+  `title`, `split`, `rattle`, `ashes`).
+- **`shaders/`** - `cathedral.frag` (cathedral, crimson light, broken eclipse
+  and landing ripple), `wings.vert` (character motion, folding, descent and
+  floor reflection) and `dust.vert` (dust, breaking glass, feathers, fragments
+  and chains).
+- **`assets/beat.txt`** - bass, midrange and treble levels at 20 samples per
+  second that drive the beat sync.
+- **`fonts/`** - DM Mono, Oswald and Playfair Display, each under the SIL Open
+  Font License with its license text in the folder.
+- **`export.py`** - offline 1080p60 MP4 export (4320 frames) to
+  `Eclipse-V9-1080p[-Music].mp4`; add `--preview` for a 960x540 copy.
+- **Controls** - `R` restarts · `Space` pauses · `F` toggles fullscreen ·
+  `M` mutes in music mode · `Esc` exits. Holds on black at the end.
+- **Music sync** - `--music` plays `sync.ogg` and follows its playback clock.
+  The clip is not distributed in this repo; drop your own 00:14–01:26 excerpt in
+  the folder to use it.
+
+Run it (Python 3.12+ recommended):
+
+```sh
+py -m pip install -r "SHOT/requirements.txt"
+py "SHOT/FallenAngel.py"
+# with your own clip: py "SHOT/FallenAngel.py" --music
+# windowed preview: py "SHOT/FallenAngel.py" --window
+```
+
 ## Controls (Cinnamon Girl)
 
 | Input | Action |
@@ -156,7 +201,7 @@ sections above.
 ## License
 
 - **Code** in this repository is released under the [MIT License](./LICENSE).
-- **Bundled fonts** in `ain't in LA/fonts/` are under the SIL Open Font License
-  1.1 - each font ships with its own license file in that folder.
+- **Bundled fonts** in `ain't in LA/fonts/` and `SHOT/fonts/` are under the SIL
+  Open Font License 1.1 - each font ships with its own license file in its folder.
 - **Songs and lyrics** belong to their respective artists. No song audio is
   distributed in this repository.
