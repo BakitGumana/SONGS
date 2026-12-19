@@ -8,7 +8,7 @@ with moderngl for GPU shaders).
 
 You are welcome to **review the codebase for a better understanding** of how each
 animation works - timing, camera motion, typography and effects are all written out
-in plain, readable JavaScript.
+in plain, readable JavaScript or Python.
 
 ## Current songs
 
@@ -21,7 +21,7 @@ in plain, readable JavaScript.
 | Eclipse / The Fallen Seraph - Shotta's | [`SHOT/`](./SHOT) |
 | Raindance - Dave & Tems | [`RAINDANCE/`](./RAINDANCE) |
 
-## How it works (`cinnamon girl/`)
+## `cinnamon girl/`
 
 ![Cinnamon Girl - Fckn.G4b preview](./cinnamon%20girl.png)
 
@@ -39,7 +39,16 @@ in plain, readable JavaScript.
     highlighting, glow on completed strings, cursor block, and fade in/out.
   - Bottom section - playback loop with a 60 fps frame limiter, plus controls.
 
-### `Mean-It-Rose/`
+### Controls
+
+| Input | Action |
+|-------|--------|
+| Click canvas / button | Play / pause / resume |
+| `Space` | Toggle play/pause |
+| `R` | Restart from the beginning |
+| `F` | Toggle fullscreen |
+
+## `Mean-It-Rose/`
 
 ![Mean It - Lauv & LANY preview](./Make%20It.png)
 
@@ -59,7 +68,7 @@ A rose-toned sibling of the Cinnamon Girl editor: the lyrics of *Mean It*
 - **Controls** - click or `Space` to pause/resume, `R` to restart,
   `F` for fullscreen.
 
-### `Backburner/`
+## `Backburner/`
 
 ![Backburner - NIKI preview](./backburner.png)
 
@@ -90,7 +99,7 @@ py -m pip install -r "Backburner/requirements.txt"
 py "Backburner/Backburner.py"
 ```
 
-### `ain't in LA/`
+## `ain't in LA/`
 
 ![Kill the Standard - ADÉLA preview](./Ain't%20in%20La.png)
 
@@ -127,7 +136,7 @@ py "ain't in LA/KillTheStandard.py"
 # windowed preview: py "ain't in LA/KillTheStandard.py" --window
 ```
 
-### `SHOT/`
+## `SHOT/`
 
 ![Eclipse - The Fallen Seraph preview](./SHOT.png)
 
@@ -171,7 +180,7 @@ py "SHOT/FallenAngel.py"
 # windowed preview: py "SHOT/FallenAngel.py" --window
 ```
 
-### `RAINDANCE/`
+## `RAINDANCE/`
 
 ![Raindance - Dave & Tems preview](./Raindance.png)
 
@@ -211,15 +220,6 @@ serve it locally:
 ```sh
 npx serve RAINDANCE
 ```
-
-## Controls (Cinnamon Girl)
-
-| Input | Action |
-|-------|--------|
-| Click canvas / button | Play / pause / resume |
-| `Space` | Toggle play/pause |
-| `R` | Restart from the beginning |
-| `F` | Toggle fullscreen |
 
 ## Running a song
 
