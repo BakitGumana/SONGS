@@ -10,6 +10,10 @@ You are welcome to **review the codebase for a better understanding** of how eac
 animation works - timing, camera motion, typography and effects are all written out
 in plain, readable JavaScript or Python.
 
+> **Note:** This is a long-running project I built over a long time. I moved it
+> into this repository after my old GitHub account was suspended, so the commit
+> history here starts fresh instead of showing the project's original history.
+
 ## Current songs
 
 | Song | Folder |
