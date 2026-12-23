@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><title>IMPULSIVE — Fckn.g4b</title>
+<style>@font-face{font-family:DM;src:url(DMMono_400Regular.ttf)}body{margin:0;background:black}canvas{width:100vw;height:100vh;object-fit:contain;display:block;cursor:none}</style>
+<canvas width="1920" height="1080"></canvas>
+<script src="pulse.js"></script><script src="impulsive.js"></script>
+<script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
+let pos=0,previous=0,paused=false
+
+const song=new Audio()
+let attached=false
+ondragover=e=>e.preventDefault()
+ondrop=async e=>{
+ e.preventDefault()
+ const file=e.dataTransfer.files[0]
+ if(!file)return
+ song.pause()
+ if(song.src)URL.revokeObjectURL(song.src)
+ attached=true;paused=true;pos=0
+ song.onloadedmetadata=()=>{song.currentTime=50;song.play().then(()=>paused=false)}
+ song.onerror=()=>{attached=false;paused=false}
+ song.src=URL.createObjectURL(file)
+}
+function seek(t){
+ pos=Math.min(34,Math.max(0,t))
+ if(attached)song.currentTime=50+pos
+}
+function resume(){
+ paused=false
+ if(attached)song.play()
+}
+function frame(ms){
+ if(attached){
+ if(!paused)pos=Math.max(0,Math.min(34,song.currentTime-50))
+ if(pos>=34){song.pause();paused=true}
+ }else
+ if(previous&&!paused)pos=Math.min(34,pos+(ms-previous)/1000)
+ previous=ms
+ draw(ctx,pos)
+ requestAnimationFrame(frame)
+}
+canvas.onclick=()=>{if(pos>=34){seek(0);resume()}else if(paused)resume();else{paused=true;song.pause()}}
+onkeydown=e=>{
+ if(e.code==='Space')canvas.click()
+ if(e.code==='KeyR'){seek(0);resume()}
+ if(e.code==='KeyF')document.fullscreenElement?document.exitFullscreen():canvas.requestFullscreen()
+ if(e.key.startsWith('Arrow'))seek(pos+(e.key==='ArrowRight'?1:-1))
+}
+document.fonts.load('32px DM').then(()=>requestAnimationFrame(frame))
+</script>
