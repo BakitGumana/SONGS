@@ -13,6 +13,11 @@ in plain, readable JavaScript or Python.
 > **Note:** This is a long-running project I built over a long time. I moved it
 > into this repository after my old GitHub account was suspended, so the commit
 > history here starts fresh instead of showing the project's original history.
+>
+> This repository is a personal, non-commercial undertaking. It is maintained
+> entirely in my free time and exists purely as a creative pastime — what began
+> as a way to relieve boredom has remained exactly that. It is not affiliated
+> with, sponsored by, or endorsed by any third party.
 
 ## Current songs
 
